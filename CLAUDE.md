@@ -75,9 +75,9 @@ no README. A senha fica em `senha-teste.txt`, fora do Git: não a repita em resp
 endereço público. Do cartaz: baixar e compartilhar num celular de verdade e imprimir o A4 (no navegador
 interno só foi conferido o desenho e a geração do PNG).
 
-**Git.** Repositório criado em 2026-12-07, branch `main`, só local: não há cópia remota (GitHub ou
-outro). Se a pasta for apagada de novo, o histórico vai junto. Salvar fora do computador continua
-pendente com o usuário.
+**Git.** Repositório criado em 2026-12-07, branch `main`, com cópia no GitHub em repositório
+**privado**: `DevSamuelSCesar/nucleo-cuidar` (remoto `origin`). Depois de cada mudança, faça commit e
+`git push` para a cópia de fora continuar em dia.
 
 **Sem resposta do núcleo.** Número de sócios e cobradores, se o cobrador usaria o sistema na rua, quem vai
 usar e em qual aparelho, como é o controle hoje, para quem prestam contas, se as fantasias são alugadas ou
