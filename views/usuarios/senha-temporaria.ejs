@@ -1,0 +1,19 @@
+<%- include('../parciais/topo') %>
+<p class="migalha"><a href="/usuarios">Usuários</a></p>
+<h1>Senha temporária</h1>
+<div class="cartao cartao-destaque">
+  <p class="aviso aviso-ok" role="status"><%= mensagem %></p>
+  <p>Passe estes dados para <strong><%= registro.nome %></strong> pessoalmente ou por mensagem:</p>
+  <dl class="dados dados-grandes">
+    <dt>Endereço</dt><dd data-endereco></dd>
+    <dt>Usuário</dt><dd><strong><%= registro.usuario %></strong></dd>
+    <dt>Senha temporária</dt><dd><span class="codigo codigo-inline"><%= senha %></span></dd>
+  </dl>
+  <p class="acoes">
+    <button type="button" class="botao botao-claro" data-copiar-mensagem data-usuario="<%= registro.usuario %>" data-senha="<%= senha %>">Copiar mensagem</button>
+  </p>
+  <p class="dica">No primeiro acesso, o sistema pede que a pessoa crie a própria senha e mostra o código de recuperação dela. Esta senha temporária não aparece de novo: se perder, use <strong>Redefinir senha</strong> outra vez.</p>
+  <a class="botao" href="/usuarios">Voltar para usuários</a>
+</div>
+<script src="/copiar.js"></script>
+<%- include('../parciais/rodape') %>

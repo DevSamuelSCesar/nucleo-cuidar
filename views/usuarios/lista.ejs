@@ -1,0 +1,46 @@
+<%- include('../parciais/topo') %>
+<div class="cabecalho-pagina">
+  <div>
+    <h1>Usuários</h1>
+    <p class="suave">Cada pessoa entra com o próprio usuário e senha.</p>
+  </div>
+  <a class="botao" href="/usuarios/novo">Novo usuário</a>
+</div>
+<table class="tabela">
+  <thead><tr><th>Nome</th><th>Usuário</th><th>Perfil</th><th>Situação</th><th></th></tr></thead>
+  <tbody>
+    <% for (const u of usuarios) { %>
+      <tr>
+        <td data-rotulo="Nome"><%= u.nome %><% if (u.id === usuarioAtual.id) { %> <span class="suave">(você)</span><% } %></td>
+        <td data-rotulo="Usuário"><%= u.usuario %></td>
+        <td data-rotulo="Perfil"><%= u.administrador ? 'Administrador' : 'Equipe' %></td>
+        <td data-rotulo="Situação">
+          <div class="etiquetas">
+            <% if (!u.ativo) { %><span class="selo selo-cancelado">Desativado</span>
+            <% } else if (u.trocar_senha) { %><span class="selo selo-planejado">Aguardando primeiro acesso</span>
+            <% } else { %><span class="selo selo-realizado">Ativo</span><% } %>
+            <% if (u.ativo && !u.trocar_senha && !u.recuperacao) { %><span class="selo selo-atraso">Sem código de recuperação</span><% } %>
+          </div>
+        </td>
+        <td class="celula-acao">
+          <div class="acoes acoes-fim">
+            <a href="/usuarios/<%= u.id %>/editar">Editar</a>
+            <% if (u.id !== usuarioAtual.id) { %>
+              <form method="post" action="/usuarios/<%= u.id %>/redefinir-senha" onsubmit="return confirm('Gerar uma senha temporária para <%= u.nome.replace(/['\\]/g, '') %>? A senha atual dessa pessoa deixa de funcionar.')">
+                <button class="botao-link">Redefinir senha</button>
+              </form>
+            <% } %>
+          </div>
+        </td>
+      </tr>
+    <% } %>
+  </tbody>
+</table>
+<section class="cartao">
+  <h2>Perfis</h2>
+  <ul>
+    <li><strong>Equipe:</strong> usa todo o sistema e baixa planilhas.</li>
+    <li><strong>Administrador:</strong> também cadastra pessoas, redefine senhas e baixa a cópia de segurança.</li>
+  </ul>
+</section>
+<%- include('../parciais/rodape') %>

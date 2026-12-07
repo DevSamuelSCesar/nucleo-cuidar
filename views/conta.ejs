@@ -1,0 +1,59 @@
+<%- include('parciais/topo') %>
+<h1>Minha conta</h1>
+<p class="suave"><%= usuarioAtual.nome %> · usuário <strong><%= usuarioAtual.usuario %></strong> · <%= usuarioAtual.administrador ? 'Administrador' : 'Equipe' %></p>
+<% if (erro) { %><p class="aviso aviso-erro" role="alert"><%= erro %></p><% } %>
+
+<div class="colunas">
+  <section class="cartao">
+    <h2>Trocar senha</h2>
+    <form method="post" action="/conta/senha" class="formulario">
+      <input type="hidden" name="usuario" value="<%= usuarioAtual.usuario %>" autocomplete="username">
+      <label>Senha atual
+        <input type="password" name="atual" required autocomplete="current-password">
+      </label>
+      <label>Nova senha (mínimo de <%= tamanho %> caracteres)
+        <input type="password" name="senha" required minlength="<%= tamanho %>" autocomplete="new-password">
+      </label>
+      <label>Repita a nova senha
+        <input type="password" name="confirmacao" required minlength="<%= tamanho %>" autocomplete="new-password">
+      </label>
+      <button class="botao">Salvar nova senha</button>
+    </form>
+  </section>
+
+  <section class="cartao">
+    <h2>Código de recuperação</h2>
+    <% if (usuarioAtual.recuperacao) { %>
+      <p>Você já tem um código. Se perdeu o papel onde anotou, gere outro: o antigo deixa de valer.</p>
+    <% } else { %>
+      <p class="aviso aviso-erro">Você ainda não tem código de recuperação. Sem ele, se esquecer a senha, só um administrador consegue liberar seu acesso.</p>
+    <% } %>
+    <form method="post" action="/conta/codigo" class="formulario">
+      <input type="hidden" name="usuario" value="<%= usuarioAtual.usuario %>" autocomplete="username">
+      <label>Confirme sua senha atual
+        <input type="password" name="atual" required autocomplete="current-password">
+      </label>
+      <button class="botao botao-claro">Gerar novo código</button>
+    </form>
+  </section>
+</div>
+
+<section class="cartao">
+  <h2>Planilhas</h2>
+  <div class="acoes">
+    <a class="botao botao-claro" href="/exportar/eventos.csv">Eventos</a>
+    <a class="botao botao-claro" href="/exportar/parceiros.csv">Parceiros</a>
+    <a class="botao botao-claro" href="/exportar/socios.csv">Sócios</a>
+    <a class="botao botao-claro" href="/exportar/mensalidades.csv">Mensalidades</a>
+    <a class="botao botao-claro" href="/exportar/doacoes.csv">Doações</a>
+  </div>
+</section>
+
+<% if (usuarioAtual.administrador) { %>
+  <section class="cartao">
+    <h2>Cópia de segurança</h2>
+    <p>Baixe uma cópia de todos os dados e guarde em outro lugar (pen drive, e-mail ou nuvem). Faça isso com frequência: se o computador ou o servidor falhar, é o que permite recuperar tudo.</p>
+    <p><a class="botao" href="/conta/backup">Baixar cópia de segurança</a></p>
+  </section>
+<% } %>
+<%- include('parciais/rodape') %>

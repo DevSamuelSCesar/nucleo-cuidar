@@ -1,0 +1,28 @@
+<%- include('../parciais/topo') %>
+<p class="migalha"><a href="/usuarios">Usuários</a></p>
+<h1><%= titulo %></h1>
+<%- include('../parciais/erros', { erros }) %>
+<form method="post" action="<%= acao %>" class="formulario cartao">
+  <label>Nome
+    <input name="nome" value="<%= registro.nome ?? '' %>" required autofocus>
+  </label>
+  <label>Usuário <span class="suave">(para entrar; ex.: maria.souza)</span>
+    <input name="usuario" value="<%= registro.usuario ?? '' %>" required minlength="3" maxlength="30" pattern="[A-Za-z0-9._\-]+" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off">
+  </label>
+  <% if (proprio) { %>
+    <p class="dica">Você não pode mudar o próprio perfil nem se desativar. Peça a outro administrador.</p>
+  <% } else { %>
+    <label class="caixa"><input type="checkbox" name="administrador" value="1" <%= registro.administrador ? 'checked' : '' %>> Administrador (cadastra pessoas, redefine senhas e baixa a cópia de segurança)</label>
+    <% if (registro.id) { %>
+      <label class="caixa"><input type="checkbox" name="ativo" value="1" <%= registro.ativo ? 'checked' : '' %>> Ativo (desmarque para bloquear o acesso)</label>
+    <% } %>
+  <% } %>
+  <% if (!registro.id) { %>
+    <p class="dica">Ao salvar, o sistema gera uma senha temporária para você passar à pessoa.</p>
+  <% } %>
+  <div class="acoes">
+    <button class="botao">Salvar</button>
+    <a class="botao botao-claro" href="/usuarios">Cancelar</a>
+  </div>
+</form>
+<%- include('../parciais/rodape') %>

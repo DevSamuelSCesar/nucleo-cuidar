@@ -1,0 +1,104 @@
+<%- include('../parciais/topo') %>
+<p class="migalha"><a href="/eventos/<%= evento.id %>"><%= evento.nome %></a></p>
+<div class="cabecalho-pagina">
+  <div>
+    <h1>Cartaz de divulgação</h1>
+    <p class="suave">Logo, cores e rodapé seguem a identidade do Núcleo. Os textos, o formato e a foto você muda aqui.</p>
+  </div>
+</div>
+
+<div class="editor-cartaz">
+  <form method="post" action="/eventos/<%= evento.id %>/cartaz" class="formulario cartao campos-cartaz" id="form-cartaz">
+    <fieldset>
+      <legend>Formato</legend>
+      <div class="opcoes-cartaz">
+        <% for (const [valor, nome] of Object.entries(opcoes.FORMATOS_CARTAZ)) { %>
+          <label class="opcao-cartaz"><input type="radio" name="formato" value="<%= valor %>" data-padrao="<%= padrao.formato %>" <%= cartaz.formato === valor ? 'checked' : '' %>> <%= nome %></label>
+        <% } %>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Cores</legend>
+      <div class="opcoes-cartaz opcoes-linha">
+        <% for (const [valor, nome] of Object.entries(opcoes.TEMAS_CARTAZ)) { %>
+          <label class="opcao-cartaz opcao-tema"><input type="radio" name="tema" value="<%= valor %>" data-padrao="<%= padrao.tema %>" <%= cartaz.tema === valor ? 'checked' : '' %>> <span class="amostra amostra-<%= valor %>" aria-hidden="true"></span><%= nome %></label>
+        <% } %>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Textos</legend>
+      <p class="dica">Clique em um texto do cartaz para ir direto ao campo. Campo vazio não aparece no cartaz.</p>
+      <label>Chamada
+        <input name="chamada" value="<%= cartaz.chamada %>" data-padrao="<%= padrao.chamada %>" maxlength="<%= campos.chamada %>">
+      </label>
+      <label>Título
+        <textarea name="titulo" rows="2" maxlength="<%= campos.titulo %>" data-padrao="<%= padrao.titulo %>"><%= cartaz.titulo %></textarea>
+      </label>
+      <label>Subtítulo <span class="suave">(atração, tema)</span>
+        <textarea name="subtitulo" rows="2" maxlength="<%= campos.subtitulo %>" data-padrao="<%= padrao.subtitulo %>" placeholder="Ex.: Com a banda Forró Pé de Serra"><%= cartaz.subtitulo %></textarea>
+      </label>
+      <div class="campos-lado-a-lado">
+        <label>Data
+          <input name="data" value="<%= cartaz.data %>" data-padrao="<%= padrao.data %>" maxlength="<%= campos.data %>">
+        </label>
+        <label>Horário
+          <input name="horario" value="<%= cartaz.horario %>" data-padrao="<%= padrao.horario %>" maxlength="<%= campos.horario %>" placeholder="Ex.: 20h">
+        </label>
+      </div>
+      <label>Local
+        <input name="local" value="<%= cartaz.local %>" data-padrao="<%= padrao.local %>" maxlength="<%= campos.local %>" placeholder="Ex.: Centro de Cultura de Itabuna">
+      </label>
+      <div class="campos-lado-a-lado">
+        <label>Rótulo do valor
+          <input name="preco_rotulo" value="<%= cartaz.preco_rotulo %>" data-padrao="<%= padrao.preco_rotulo %>" maxlength="<%= campos.preco_rotulo %>">
+        </label>
+        <label>Valor
+          <input name="preco" value="<%= cartaz.preco %>" data-padrao="<%= padrao.preco %>" maxlength="<%= campos.preco %>" placeholder="Ex.: R$ 30,00">
+        </label>
+      </div>
+      <label>Informações
+        <textarea name="informacoes" rows="3" maxlength="<%= campos.informacoes %>" data-padrao="<%= padrao.informacoes %>"><%= cartaz.informacoes %></textarea>
+      </label>
+      <label>Contato ou onde comprar
+        <input name="contato" value="<%= cartaz.contato %>" data-padrao="<%= padrao.contato %>" maxlength="<%= campos.contato %>" placeholder="Ex.: Ingressos: (73) 9 0000-0000">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Foto <span class="suave">(opcional)</span></legend>
+      <input type="hidden" name="foto" value="<%= cartaz.foto %>" data-padrao="">
+      <label>Escolher foto
+        <input type="file" accept="image/*" id="arquivo-foto">
+      </label>
+      <label>Enquadramento
+        <select name="foto_posicao" data-padrao="<%= padrao.foto_posicao %>">
+          <% for (const [valor, nome] of Object.entries(opcoes.POSICOES_FOTO)) { %>
+            <option value="<%= valor %>" <%= cartaz.foto_posicao === valor ? 'selected' : '' %>><%= nome %></option>
+          <% } %>
+        </select>
+      </label>
+      <button type="button" class="botao botao-claro botao-pequeno" id="remover-foto" hidden>Remover foto</button>
+    </fieldset>
+
+    <div class="acoes">
+      <button class="botao">Salvar alterações</button>
+      <button type="button" class="botao botao-claro" id="restaurar">Restaurar padrão</button>
+    </div>
+    <p class="dica" id="estado-cartaz"><%= salvo ? 'Mostrando o cartaz salvo.' : 'Ainda não salvo: mostrando o padrão do evento.' %></p>
+  </form>
+
+  <section class="previa-cartaz" aria-label="Prévia do cartaz">
+    <canvas id="cartaz" width="1080" height="1080" role="img" aria-label="Prévia do cartaz do evento"></canvas>
+    <p class="aviso aviso-erro" id="aviso-foto" hidden>Com tanto texto, a foto não cabe neste formato. Encurte os textos ou use o formato vertical.</p>
+    <div class="acoes acoes-centro">
+      <button type="button" class="botao" id="baixar">Baixar imagem</button>
+      <button type="button" class="botao botao-claro" id="compartilhar" hidden>Compartilhar</button>
+    </div>
+    <p class="dica">A imagem baixada sai em alta resolução, pronta para WhatsApp, Instagram ou impressão.</p>
+  </section>
+</div>
+
+<script src="/cartaz.js" data-arquivo="cartaz-<%= evento.nome.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'evento' %>"></script>
+<%- include('../parciais/rodape') %>

@@ -1,0 +1,19 @@
+<%- include('parciais/topo') %>
+<div class="cartao cartao-acesso">
+  <%- include('parciais/logo') %>
+  <h1>Crie sua senha</h1>
+  <p class="suave">Olá, <%= usuarioAtual.nome %>. Você entrou com uma senha temporária. Crie agora a sua, que só você vai saber.</p>
+  <% if (erro) { %><p class="aviso aviso-erro" role="alert"><%= erro %></p><% } %>
+  <form method="post" action="/trocar-senha" class="formulario">
+    <input type="hidden" name="usuario" value="<%= usuarioAtual.usuario %>" autocomplete="username">
+    <label>Nova senha (mínimo de <%= tamanho %> caracteres)
+      <input type="password" name="senha" required minlength="<%= tamanho %>" autofocus autocomplete="new-password">
+    </label>
+    <label>Repita a nova senha
+      <input type="password" name="confirmacao" required minlength="<%= tamanho %>" autocomplete="new-password">
+    </label>
+    <button class="botao">Salvar senha</button>
+  </form>
+  <form method="post" action="/sair" class="link-acesso"><button class="botao-link">Sair</button></form>
+</div>
+<%- include('parciais/rodape') %>

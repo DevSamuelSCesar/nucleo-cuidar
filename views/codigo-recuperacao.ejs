@@ -1,0 +1,15 @@
+<%- include('parciais/topo') %>
+<div class="cartao cartao-acesso">
+  <h1>Guarde seu código de recuperação</h1>
+  <p class="aviso aviso-ok" role="status"><%= mensagem %></p>
+  <p>Se um dia esquecer a senha, é com este código que você cria outra, na tela <strong>Esqueci minha senha</strong>.</p>
+  <p class="codigo" aria-label="Código de recuperação"><%= codigo %></p>
+  <p class="acoes acoes-centro">
+    <button type="button" class="botao botao-claro" data-copiar="<%= codigo %>">Copiar</button>
+    <button type="button" class="botao botao-claro" onclick="window.print()">Imprimir</button>
+  </p>
+  <p class="dica">Anote em papel ou guarde em lugar seguro. <strong>Ele não aparece de novo</strong> e vale uma vez só. Se perder, gere outro em Minha conta ou peça a um administrador.</p>
+  <a class="botao" href="<%= continuar %>">Já guardei, continuar</a>
+</div>
+<script src="/copiar.js"></script>
+<%- include('parciais/rodape') %>

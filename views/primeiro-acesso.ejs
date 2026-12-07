@@ -1,0 +1,24 @@
+<%- include('parciais/topo') %>
+<div class="cartao cartao-acesso">
+  <%- include('parciais/logo') %>
+  <p class="slogan">Quem ama cuida!</p>
+  <h1>Primeiro acesso</h1>
+  <p class="suave">Crie a conta de administrador. Depois, em <strong>Usuários</strong>, você cadastra as outras pessoas.</p>
+  <% if (erro) { %><p class="aviso aviso-erro" role="alert"><%= erro %></p><% } %>
+  <form method="post" action="/primeiro-acesso" class="formulario">
+    <label>Seu nome
+      <input name="nome" value="<%= dados.nome ?? '' %>" required autofocus autocomplete="name">
+    </label>
+    <label>Usuário <span class="suave">(para entrar; ex.: maria.souza)</span>
+      <input name="usuario" value="<%= dados.usuario ?? '' %>" required minlength="3" maxlength="30" pattern="[A-Za-z0-9._\-]+" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username">
+    </label>
+    <label>Senha (mínimo de <%= tamanho %> caracteres)
+      <input type="password" name="senha" required minlength="<%= tamanho %>" autocomplete="new-password">
+    </label>
+    <label>Repita a senha
+      <input type="password" name="confirmacao" required minlength="<%= tamanho %>" autocomplete="new-password">
+    </label>
+    <button class="botao">Criar conta e entrar</button>
+  </form>
+</div>
+<%- include('parciais/rodape') %>

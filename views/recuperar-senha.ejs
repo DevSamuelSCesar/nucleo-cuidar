@@ -1,0 +1,25 @@
+<%- include('parciais/topo') %>
+<div class="cartao cartao-acesso">
+  <%- include('parciais/logo') %>
+  <h1>Recuperar senha</h1>
+  <p class="suave">Use o código de recuperação que apareceu quando você criou sua senha.</p>
+  <% if (erro) { %><p class="aviso aviso-erro" role="alert"><%= erro %></p><% } %>
+  <form method="post" action="/recuperar-senha" class="formulario">
+    <label>Usuário
+      <input name="usuario" value="<%= usuario %>" required autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" autofocus>
+    </label>
+    <label>Código de recuperação
+      <input name="codigo" required placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" class="campo-codigo">
+    </label>
+    <label>Nova senha (mínimo de <%= tamanho %> caracteres)
+      <input type="password" name="senha" required minlength="<%= tamanho %>" autocomplete="new-password">
+    </label>
+    <label>Repita a nova senha
+      <input type="password" name="confirmacao" required minlength="<%= tamanho %>" autocomplete="new-password">
+    </label>
+    <button class="botao">Redefinir senha e entrar</button>
+  </form>
+  <p class="dica">Não tem o código? Peça a um administrador do sistema para gerar uma senha temporária para você.</p>
+  <p class="link-acesso"><a href="/entrar">Voltar para entrar</a></p>
+</div>
+<%- include('parciais/rodape') %>
